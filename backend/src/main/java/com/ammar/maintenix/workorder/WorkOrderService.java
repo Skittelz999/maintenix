@@ -16,12 +16,20 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.HexFormat;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
 @Service
 public class WorkOrderService {
+
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(WorkOrderService.class);
+
+    public record Creation(WorkOrderResponse order, boolean created) {}
 
     private final WorkOrderRepository workOrderRepository;
     private final PropertyRepository propertyRepository;
@@ -41,18 +49,29 @@ public class WorkOrderService {
     }
 
     @Transactional
-    @PreAuthorize("hasAnyRole('TENANT', 'ADMIN')")
-    public WorkOrderResponse createWorkOrder(
+    @PreAuthorize("hasAnyRole('TENANT', 'ADMIN', 'AUTOMATION')")
+    public Creation createWorkOrder(
             CreateWorkOrderRequest request,
             String currentUserEmail
     ) {
+
+        String reference = request.getExternalReference();
+        // Serialize referenced creates per account until commit, including the first insert.
+        User user = reference == null ? getCurrentUser(currentUserEmail)
+                : userRepository.findLockedByEmail(currentUserEmail).filter(User::isActive)
+                        .orElseThrow(() -> new AccessDeniedException("Inactive or missing account"));
+        if (reference == null ? user.getRole() == UserRole.AUTOMATION : reference.isBlank()) {
+            throw new IllegalArgumentException("externalReference is required");
+        }
 
         Property property = propertyRepository
                 .findById(request.getPropertyId())
                 .orElseThrow(() ->
                         new EntityNotFoundException("Property not found"));
 
-        User user = getCurrentUser(currentUserEmail);
+        if (user.getRole() == UserRole.AUTOMATION && !property.isActive()) {
+            throw new AccessDeniedException("Property is inactive");
+        }
 
         if (user.getRole() == UserRole.TENANT
                 && !propertyMemberRepository.existsByPropertyIdAndUserId(
@@ -69,6 +88,21 @@ public class WorkOrderService {
             priority = WorkOrderPriority.MEDIUM;
         }
 
+        String fingerprint = null;
+        if (reference != null) {
+            fingerprint = fingerprint(request, priority);
+            var existing = workOrderRepository.findByCreatedByIdAndExternalReference(user.getId(), reference);
+            if (existing.isPresent()) {
+                WorkOrder order = existing.get();
+                if (!order.matchesCreation(fingerprint)) {
+                    log.info("event=reference_conflict orderId={}", order.getId());
+                    throw new WorkOrderConflictException("Reference already used with different creation data");
+                }
+                log.info("event=order_replay orderId={}", order.getId());
+                return new Creation(mapToResponse(order), false);
+            }
+        }
+
         WorkOrder workOrder = new WorkOrder(
                 property,
                 user,
@@ -77,11 +111,27 @@ public class WorkOrderService {
         );
 
         workOrder.setPriority(priority);
+        workOrder.recordCreation(reference, fingerprint);
 
         WorkOrder savedWorkOrder =
                 workOrderRepository.save(workOrder);
 
-        return mapToResponse(savedWorkOrder);
+        return new Creation(mapToResponse(savedWorkOrder), true);
+    }
+
+    private static String fingerprint(CreateWorkOrderRequest request, WorkOrderPriority priority) {
+        try {
+            MessageDigest digest = MessageDigest.getInstance("SHA-256");
+            for (String field : List.of(request.getPropertyId().toString(), request.getTitle(),
+                    request.getDescription(), priority.name())) {
+                byte[] bytes = field.getBytes(StandardCharsets.UTF_8);
+                digest.update(java.nio.ByteBuffer.allocate(4).putInt(bytes.length).array());
+                digest.update(bytes);
+            }
+            return HexFormat.of().formatHex(digest.digest());
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException(e);
+        }
     }
 
     @Transactional(readOnly = true)
@@ -89,6 +139,7 @@ public class WorkOrderService {
         User currentUser = getCurrentUser(currentUserEmail);
 
         List<WorkOrder> workOrders = switch (currentUser.getRole()) {
+            case AUTOMATION -> workOrderRepository.findByCreatedById(currentUser.getId());
             case ADMIN -> workOrderRepository.findAllWithDetails();
             case TENANT -> workOrderRepository.findAllVisibleToTenant(
                     currentUser.getId());
@@ -121,6 +172,7 @@ public class WorkOrderService {
         User currentUser = getCurrentUser(currentUserEmail);
 
         boolean hasAccess = switch (currentUser.getRole()) {
+            case AUTOMATION -> workOrder.getCreatedBy().getId().equals(currentUser.getId());
             case ADMIN -> true;
             case TENANT -> propertyMemberRepository
                     .existsByPropertyIdAndUserId(
@@ -176,10 +228,10 @@ public class WorkOrderService {
     }
 
     @Transactional
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'AUTOMATION')")
     public WorkOrderResponse assignTechnician(
             UUID workOrderId,
-            AssignTechnicianRequest request) {
+            AssignTechnicianRequest request, String currentUserEmail) {
 
         WorkOrder workOrder = workOrderRepository
                 .findById(workOrderId)
@@ -187,6 +239,16 @@ public class WorkOrderService {
                         new EntityNotFoundException(
                                 "Work order not found with id: "
                                         + workOrderId));
+
+        User caller = getCurrentUser(currentUserEmail);
+        if (caller.getRole() == UserRole.AUTOMATION) {
+            if (!workOrder.getCreatedBy().getId().equals(caller.getId())) {
+                throw new AccessDeniedException("Cannot assign another user's order");
+            }
+            if (workOrder.getStatus() != WorkOrderStatus.NEW || workOrder.getAssignedTo() != null) {
+                throw new WorkOrderConflictException("Order is no longer new and unassigned");
+            }
+        }
 
         User user = userRepository
                 .findById(request.getTechnicianId())
@@ -237,6 +299,7 @@ public class WorkOrderService {
                 workOrder.getStatus(),
                 workOrder.getPriority(),
                 workOrder.getCreatedAt(),
+                workOrder.getExternalReference(),
                 workOrder.getUpdatedAt()
         );
     }
