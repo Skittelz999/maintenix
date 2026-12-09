@@ -1,0 +1,6 @@
+{
+  "Name": "Maintenix.Intake",
+  "ProjectType": "Process",
+  "Description": "Municipal maintenance automation integrating UiPath with Maintenix REST API for automated incident validation, prioritization, work order creation, technician assignment and exception reporting.\n Kopiera",
+  "MainFile": "Main.xaml"
+}

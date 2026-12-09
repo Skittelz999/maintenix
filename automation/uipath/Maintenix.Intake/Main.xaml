@@ -1,0 +1,327 @@
+<Activity xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uwah="clr-namespace:UiPath.Web.Activities.Http;assembly=UiPath.Web.Activities" xmlns:uwahm="clr-namespace:UiPath.Web.Activities.Http.Models;assembly=UiPath.Web.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" mc:Ignorable="sap sap2010" x:Class="Main" VisualBasic.Settings="{x:Null}">
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>Newtonsoft.Json.Linq</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>System.Dynamic</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Collections.Specialized</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.Web.Activities.JSON.Models</x:String>
+      <x:String>UiPath.Web.Activities</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>System.Net</x:String>
+      <x:String>UiPath.Web.Activities.Http.Models</x:String>
+      <x:String>UiPath.Web.Activities.Http</x:String>
+      <x:String>UiPath.Sdk.Activities</x:String>
+      <x:String>UiPath.Sdk.Activities.DependencyInjection.Contracts</x:String>
+      <x:String>UiPath.Sdk.Activities.DependencyInjection</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.MetadataLoadContext</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Collections.Specialized</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>UiPath.NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.Linq.Parallel</AssemblyReference>
+      <AssemblyReference>System.Linq.Queryable</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>System.Net.WebClient</AssemblyReference>
+      <AssemblyReference>System.Net.Primitives</AssemblyReference>
+      <AssemblyReference>System.Net.HttpListener</AssemblyReference>
+      <AssemblyReference>System.Net.WebProxy</AssemblyReference>
+      <AssemblyReference>System.Net.NameResolution</AssemblyReference>
+      <AssemblyReference>System.Net.WebHeaderCollection</AssemblyReference>
+      <AssemblyReference>System.Net.Requests</AssemblyReference>
+      <AssemblyReference>System.Net.ServicePoint</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Main - Maintenix Intake">
+    <Sequence.Variables>
+      <Variable Name="configJson" x:TypeArguments="njl:JObject"/>
+      <Variable Name="baseUrl" x:TypeArguments="x:String"/>
+      <Variable Name="accessToken" x:TypeArguments="x:String"/>
+      <Variable Name="propertiesJson" x:TypeArguments="njl:JArray"/>
+      <Variable Name="reportsJson" x:TypeArguments="njl:JArray"/>
+      <Variable Name="dt_results" x:TypeArguments="sd:DataTable"/>
+      <Variable Name="currentResult" x:TypeArguments="sd:DataRow"/>
+      <Variable Name="authorizationLost" x:TypeArguments="x:Boolean"/>
+    </Sequence.Variables>
+    <TryCatch DisplayName="Limit token lifetime to API operations">
+      <TryCatch.Try>
+        <Sequence DisplayName="Initialize and process incidents">
+          <ui:InvokeWorkflowFile DisplayName="Invoke Initialize" WorkflowFileName="Workflows\Initialize.xaml" UnSafe="False">
+            <ui:InvokeWorkflowFile.Arguments>
+              <OutArgument x:TypeArguments="njl:JObject" x:Key="out_configJson">[configJson]</OutArgument>
+              <OutArgument x:TypeArguments="x:String" x:Key="out_baseUrl">[baseUrl]</OutArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <ui:InvokeWorkflowFile DisplayName="Invoke Authenticate" WorkflowFileName="Workflows\Authenticate.xaml" UnSafe="False">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="njl:JObject" x:Key="in_configJson">[configJson]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_baseUrl">[baseUrl]</InArgument>
+              <OutArgument x:TypeArguments="x:String" x:Key="out_accessToken">[accessToken]</OutArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <ui:InvokeWorkflowFile DisplayName="Invoke GetProperties" WorkflowFileName="Workflows\GetProperties.xaml" UnSafe="False">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="x:String" x:Key="in_baseUrl">[baseUrl]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_accessToken">[accessToken]</InArgument>
+              <OutArgument x:TypeArguments="njl:JArray" x:Key="out_propertiesJson">[propertiesJson]</OutArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <ui:InvokeWorkflowFile DisplayName="Invoke LoadReports" WorkflowFileName="Workflows\LoadReports.xaml" UnSafe="False">
+            <ui:InvokeWorkflowFile.Arguments>
+              <OutArgument x:TypeArguments="njl:JArray" x:Key="out_reportsJson">[reportsJson]</OutArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <ui:InvokeCode DisplayName="Define intake result columns" Code="table = New System.Data.DataTable()&#10;table.Columns.Add(&quot;ExternalReference&quot;, GetType(String))&#10;table.Columns.Add(&quot;PropertyKey&quot;, GetType(String))&#10;table.Columns.Add(&quot;Category&quot;, GetType(String))&#10;table.Columns.Add(&quot;Title&quot;, GetType(String))&#10;table.Columns.Add(&quot;Priority&quot;, GetType(String))&#10;table.Columns.Add(&quot;WorkOrderId&quot;, GetType(String))&#10;table.Columns.Add(&quot;CreationResult&quot;, GetType(String))&#10;table.Columns.Add(&quot;CreationHttpStatus&quot;, GetType(Integer))&#10;table.Columns.Add(&quot;AssignmentResult&quot;, GetType(String))&#10;table.Columns.Add(&quot;AssignmentHttpStatus&quot;, GetType(Integer))&#10;table.Columns.Add(&quot;Message&quot;, GetType(String))&#10;table.Columns.Add(&quot;ProcessedAt&quot;, GetType(String))" Language="VBNet">
+            <ui:InvokeCode.Arguments>
+              <OutArgument x:TypeArguments="sd:DataTable" x:Key="table">[dt_results]</OutArgument>
+            </ui:InvokeCode.Arguments>
+          </ui:InvokeCode>
+          <ui:ForEach x:TypeArguments="njl:JToken" CurrentIndex="{x:Null}" DisplayName="Process Each Incident Report" Values="[reportsJson]">
+            <ui:ForEach.Body>
+              <ActivityAction x:TypeArguments="njl:JToken">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="njl:JToken" Name="report"/>
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Start a fresh incident">
+                  <Assign DisplayName="Set currentResult">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="sd:DataRow">[currentResult]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="sd:DataRow">[dt_results.NewRow()]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign DisplayName="Initialize creation outcome">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Object">[currentResult("CreationResult")]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Object">["TechnicalError"]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign DisplayName="Set currentResult(AssignmentResult)">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Object">[currentResult("AssignmentResult")]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Object">["NotAttempted"]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <If DisplayName="Stop API calls after authorization failure" Condition="[authorizationLost]">
+                    <If.Then>
+                      <Sequence DisplayName="Record remaining incident without API calls">
+                        <Assign DisplayName="Describe incident blocked by authorization loss">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:Object">[currentResult("Message")]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:Object">["Authorization lost. Request not sent"]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <Assign DisplayName="Set currentResult(ExternalReference)">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:Object">[currentResult("ExternalReference")]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:Object">[If(TypeOf report Is JObject AndAlso report("externalReference") IsNot Nothing,report("externalReference").ToString(),String.Empty)]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <Sequence DisplayName="Append one completed incident">
+                          <Assign DisplayName="Timestamp incident blocked by authorization loss">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:Object">[currentResult("ProcessedAt")]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:Object">[DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss")]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                          <ui:InvokeCode DisplayName="Append result for incident blocked by authorization loss" Code="row.Table.Rows.Add(row)" Language="VBNet">
+                            <ui:InvokeCode.Arguments>
+                              <InArgument x:TypeArguments="sd:DataRow" x:Key="row">[currentResult]</InArgument>
+                            </ui:InvokeCode.Arguments>
+                          </ui:InvokeCode>
+                        </Sequence>
+                      </Sequence>
+                    </If.Then>
+                    <If.Else>
+                      <TryCatch DisplayName="Isolate incident failures">
+                        <TryCatch.Try>
+                          <ui:InvokeWorkflowFile DisplayName="Invoke ProcessReport" WorkflowFileName="Workflows\ProcessReport.xaml" UnSafe="False">
+                            <ui:InvokeWorkflowFile.Arguments>
+                              <InArgument x:TypeArguments="njl:JToken" x:Key="in_report">[report]</InArgument>
+                              <InArgument x:TypeArguments="njl:JObject" x:Key="in_configJson">[configJson]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="in_baseUrl">[baseUrl]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="in_accessToken">[accessToken]</InArgument>
+                              <InArgument x:TypeArguments="njl:JArray" x:Key="in_propertiesJson">[propertiesJson]</InArgument>
+                              <InArgument x:TypeArguments="sd:DataRow" x:Key="in_result">[currentResult]</InArgument>
+                            </ui:InvokeWorkflowFile.Arguments>
+                          </ui:InvokeWorkflowFile>
+                        </TryCatch.Try>
+                        <TryCatch.Catches>
+                          <Catch x:TypeArguments="s:Exception">
+                            <ActivityAction x:TypeArguments="s:Exception">
+                              <ActivityAction.Argument>
+                                <DelegateInArgument Name="fault" x:TypeArguments="s:Exception"/>
+                              </ActivityAction.Argument>
+                              <Sequence DisplayName="Record a sanitized technical error">
+                                <Assign DisplayName="Describe processed incident">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="x:Object">[currentResult("Message")]</OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="x:Object">[If(TypeOf fault Is System.TimeoutException OrElse TypeOf fault Is System.OperationCanceledException,"Request timed out or canceled",If(TypeOf fault Is System.Net.Http.HttpRequestException OrElse TypeOf fault Is System.Net.WebException,"Network request failed","Processing failed"))]</InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                                <Assign DisplayName="Record processing failure">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="x:Object">[currentResult("CreationResult")]</OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="x:Object">[If(currentResult("AssignmentResult").ToString()="NotAttempted","TechnicalError",currentResult("CreationResult").ToString())]</InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                                <ui:LogMessage DisplayName="Log failed incident without exception details" Level="Warn" Message="[&quot;Technical error processing incident &quot; &amp; currentResult(&quot;ExternalReference&quot;).ToString()]"/>
+                              </Sequence>
+                            </ActivityAction>
+                          </Catch>
+                        </TryCatch.Catches>
+                        <TryCatch.Finally>
+                          <Sequence DisplayName="Append one completed incident">
+                            <Assign DisplayName="Timestamp processed incident">
+                              <Assign.To>
+                                <OutArgument x:TypeArguments="x:Object">[currentResult("ProcessedAt")]</OutArgument>
+                              </Assign.To>
+                              <Assign.Value>
+                                <InArgument x:TypeArguments="x:Object">[DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss")]</InArgument>
+                              </Assign.Value>
+                            </Assign>
+                            <ui:InvokeCode DisplayName="Append result for processed incident" Code="row.Table.Rows.Add(row)" Language="VBNet">
+                              <ui:InvokeCode.Arguments>
+                                <InArgument x:TypeArguments="sd:DataRow" x:Key="row">[currentResult]</InArgument>
+                              </ui:InvokeCode.Arguments>
+                            </ui:InvokeCode>
+                          </Sequence>
+                        </TryCatch.Finally>
+                      </TryCatch>
+                    </If.Else>
+                  </If>
+                  <Assign DisplayName="Set authorizationLost">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Boolean">[authorizationLost]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Boolean">[authorizationLost OrElse (New String() {"401","403"}).Contains(currentResult("CreationHttpStatus").ToString()) OrElse (New String() {"401","403"}).Contains(currentResult("AssignmentHttpStatus").ToString())]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                </Sequence>
+              </ActivityAction>
+            </ui:ForEach.Body>
+          </ui:ForEach>
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Finally>
+        <Assign DisplayName="Clear API token">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:String">[accessToken]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:String">[Nothing]</InArgument>
+          </Assign.Value>
+        </Assign>
+      </TryCatch.Finally>
+    </TryCatch>
+    <ui:InvokeWorkflowFile DisplayName="Generate Excel intake report" WorkflowFileName="Workflows\GenerateReport.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_results">[dt_results]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <If DisplayName="Fail run after saving authorization errors" Condition="[authorizationLost]">
+      <If.Then>
+        <Throw DisplayName="Report lost API authorization" Exception="[New System.Exception(&quot;API authorization lost during intake&quot;)]"/>
+      </If.Then>
+    </If>
+  </Sequence>
+</Activity>
