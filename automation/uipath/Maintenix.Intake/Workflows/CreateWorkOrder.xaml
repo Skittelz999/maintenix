@@ -1,0 +1,240 @@
+<Activity xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uwah="clr-namespace:UiPath.Web.Activities.Http;assembly=UiPath.Web.Activities" xmlns:uwahm="clr-namespace:UiPath.Web.Activities.Http.Models;assembly=UiPath.Web.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" mc:Ignorable="sap sap2010" x:Class="CreateWorkOrder" VisualBasic.Settings="{x:Null}">
+  <x:Members>
+    <x:Property Name="in_baseUrl" Type="InArgument(x:String)"/>
+    <x:Property Name="in_accessToken" Type="InArgument(x:String)"/>
+    <x:Property Name="in_externalReference" Type="InArgument(x:String)"/>
+    <x:Property Name="in_propertyId" Type="InArgument(x:String)"/>
+    <x:Property Name="in_reportTitle" Type="InArgument(x:String)"/>
+    <x:Property Name="in_reportDescription" Type="InArgument(x:String)"/>
+    <x:Property Name="in_priority" Type="InArgument(x:String)"/>
+    <x:Property Name="in_technicianId" Type="InArgument(x:String)"/>
+    <x:Property Name="in_result" Type="InArgument(sd:DataRow)"/>
+  </x:Members>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>Newtonsoft.Json.Linq</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>System.Dynamic</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Collections.Specialized</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.Web.Activities.JSON.Models</x:String>
+      <x:String>UiPath.Web.Activities</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>System.Net</x:String>
+      <x:String>UiPath.Web.Activities.Http.Models</x:String>
+      <x:String>UiPath.Web.Activities.Http</x:String>
+      <x:String>UiPath.Sdk.Activities</x:String>
+      <x:String>UiPath.Sdk.Activities.DependencyInjection.Contracts</x:String>
+      <x:String>UiPath.Sdk.Activities.DependencyInjection</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.MetadataLoadContext</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Collections.Specialized</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>UiPath.NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.Linq.Parallel</AssemblyReference>
+      <AssemblyReference>System.Linq.Queryable</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>System.Net.WebClient</AssemblyReference>
+      <AssemblyReference>System.Net.Primitives</AssemblyReference>
+      <AssemblyReference>System.Net.HttpListener</AssemblyReference>
+      <AssemblyReference>System.Net.WebProxy</AssemblyReference>
+      <AssemblyReference>System.Net.NameResolution</AssemblyReference>
+      <AssemblyReference>System.Net.WebHeaderCollection</AssemblyReference>
+      <AssemblyReference>System.Net.Requests</AssemblyReference>
+      <AssemblyReference>System.Net.ServicePoint</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="CreateWorkOrder - Maintenix Intake">
+    <Sequence.Variables>
+      <Variable Name="workOrderBody" x:TypeArguments="x:String"/>
+      <Variable Name="workOrderResponse" x:TypeArguments="uwahm:HttpResponseSummary"/>
+      <Variable Name="workOrderJson" x:TypeArguments="njl:JObject"/>
+      <Variable Name="workOrderId" x:TypeArguments="x:String"/>
+    </Sequence.Variables>
+    <Assign DisplayName="Assign - Build Work Order Request">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[workOrderBody]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String" xml:space="preserve">[CStr(Newtonsoft.Json.JsonConvert.SerializeObject(
+    New Dictionary(Of String, String) From {
+        {"externalReference", in_externalReference},
+        {"propertyId", in_propertyId},
+        {"title", in_reportTitle},
+        {"description", in_reportDescription},
+        {"priority", in_priority}
+    }
+))]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <uwah:NetHttpRequest AwsAccessKeyId="{x:Null}" AwsRegion="{x:Null}" AwsSecretAccessKey="{x:Null}" AwsSecretAccessKeySecureString="{x:Null}" AwsService="{x:Null}" BasicAuthPassword="{x:Null}" BasicAuthSecurePassword="{x:Null}" BasicAuthUsername="{x:Null}" BinaryPayload="{x:Null}" ClientCertPassword="{x:Null}" ClientCertPath="{x:Null}" ClientCertSecurePassword="{x:Null}" ConnectionId="{x:Null}" ConnectorKey="{x:Null}" Cookies="{x:Null}" CustomNegotiatedAuthCredentials="{x:Null}" FilePath="{x:Null}" FormData="{x:Null}" LocalFiles="{x:Null}" OAuthToken="{x:Null}" OutputFileName="{x:Null}" OutputFileTargetFolder="{x:Null}" Parameters="{x:Null}" PathResource="{x:Null}" ProxyConfiguration="{x:Null}" ResourceFiles="{x:Null}" AuthenticationType="None" ContinueOnError="False" DisableSslVerification="False" DisplayName="Create or Replay Work Order" EnableCookies="False" FileOverwrite="AutoRename" FollowRedirects="False" FormDataParts="[New List (Of FormDataPart) From _&#10;{&#10;&#9;New FileFormDataPart(),&#10;&#9;New BinaryFormDataPart(),&#10;&#9;New TextFormDataPart()&#10;}]" Headers="[new System.Collections.Generic.Dictionary(Of System.String, System.String) From { { &quot;Authorization&quot;, &quot;Bearer &quot; &amp; in_accessToken } }]" InitialDelay="500" MaxRedirects="3" MaxRetryAfterDelay="30000" Method="POST" Multiplier="2" PreferRetryAfterValue="True" RequestBodyType="Text" RequestUrl="[in_baseUrl.TrimEnd(&quot;/&quot;c) &amp; &quot;/work-orders&quot;]" Result="[workOrderResponse]" RetryCount="3" RetryPolicyType="None" RetryStatusCodes="[New List (Of System.Net.HttpStatusCode) From _&#10;{&#10;&#9;System.Net.HttpStatusCode.RequestTimeout,&#10;&#9;System.Net.HttpStatusCode.TooManyRequests,&#10;&#9;System.Net.HttpStatusCode.InternalServerError,&#10;&#9;System.Net.HttpStatusCode.BadGateway,&#10;&#9;System.Net.HttpStatusCode.ServiceUnavailable,&#10;&#9;System.Net.HttpStatusCode.GatewayTimeout&#10;}]" SaveRawRequestResponse="False" SaveResponseAsFile="False" TextPayload="[workOrderBody]" TextPayloadContentType="application/json" TextPayloadEncoding="UTF-8" TlsProtocol="Automatic" UseJitter="True" UseOsNegotiatedAuthCredentials="True">
+      <uwah:NetHttpRequest.TimeoutInMiliseconds>
+        <InArgument x:TypeArguments="s:Nullable(x:Int32)">
+          <Literal x:TypeArguments="s:Nullable(x:Int32)" Value="10000"/>
+        </InArgument>
+      </uwah:NetHttpRequest.TimeoutInMiliseconds>
+    </uwah:NetHttpRequest>
+    <Assign DisplayName="Record creation http status">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Object">[in_result("CreationHttpStatus")]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Object">[CInt(workOrderResponse.StatusCode)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:LogMessage DisplayName="Log Work Order HTTP Status" Level="Info" Message="[in_externalReference &amp; &quot; | Work order HTTP status: &quot; &amp; CInt(workOrderResponse.StatusCode).ToString()]"/>
+    <If Condition="[CInt(workOrderResponse.StatusCode) = 201 OrElse CInt(workOrderResponse.StatusCode) = 200]" DisplayName="If – Check Work Order Created or Replayed">
+      <If.Then>
+        <Sequence DisplayName="If – Check Work Order Created or Replayed - Then">
+          <Assign DisplayName="Record creation result for created or replayed order">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Object">[in_result("CreationResult")]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Object">[If(CInt(workOrderResponse.StatusCode)=201,"Created","Replay")]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:DeserializeJson x:TypeArguments="njl:JObject" JsonSample="{x:Null}" Settings="{x:Null}" DisplayName="Parse Work Order Response" JsonObject="[workOrderJson]" JsonString="[workOrderResponse.TextContent]"/>
+          <Assign DisplayName="Extract Work Order ID">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[workOrderId]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[workOrderJson("id").ToString()]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Record work order id">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Object">[in_result("WorkOrderId")]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Object">[workOrderId]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Record assignment result">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Object">[in_result("AssignmentResult")]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Object">["TechnicalError"]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:InvokeWorkflowFile DisplayName="Invoke AssignTechnician" WorkflowFileName="Workflows\AssignTechnician.xaml" UnSafe="False">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="x:String" x:Key="in_baseUrl">[in_baseUrl]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_accessToken">[in_accessToken]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_externalReference">[in_externalReference]</InArgument>
+              <InArgument x:TypeArguments="njl:JObject" x:Key="in_workOrderJson">[workOrderJson]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_workOrderId">[workOrderId]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_technicianId">[in_technicianId]</InArgument>
+              <InArgument x:TypeArguments="sd:DataRow" x:Key="in_result">[in_result]</InArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="If – Check Work Order Created or Replayed - Else">
+          <Assign DisplayName="Record creation result for rejected order">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Object">[in_result("CreationResult")]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Object">[If(CInt(workOrderResponse.StatusCode)=409,"Conflict","TechnicalError")]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Record message">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Object">[in_result("Message")]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Object">[If(CInt(workOrderResponse.StatusCode)=409,"External reference conflict","Unexpected work order HTTP response")]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:LogMessage DisplayName="Log Work Order Rejection" Level="Warn" Message="[&quot;Work order rejected: &quot; &amp; in_externalReference &amp; &quot; | HTTP status: &quot; &amp; CInt(workOrderResponse.StatusCode).ToString()]"/>
+        </Sequence>
+      </If.Else>
+    </If>
+  </Sequence>
+</Activity>

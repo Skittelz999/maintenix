@@ -1,8 +1,45 @@
-# Maintenix
+# Maintenix Municipal Automation
 
 [![CI](https://github.com/Skittelz999/maintenix/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Skittelz999/maintenix/actions/workflows/ci.yml)
 
 Maintenix samlar fastigheter och arbetsorder i ett webbaserat gränssnitt. Backend är byggd med Spring Boot och PostgreSQL; frontend med React och Vite.
+
+## Kommunal felanmälan med UiPath
+
+Maintenix Intake omvandlar JSON-felanmälningar till arbetsorder. UiPath-processen är färdig och har verifierats genom upprepade körningar i Studio. FME-integrationen är planerad för nästa etapp och är ännu inte implementerad.
+
+```mermaid
+flowchart LR
+  JSON[Felanmälningar] --> Robot[UiPath Intake]
+  Asset[Orchestrator Credential Asset] --> Robot
+  Robot -->|REST och JWT| API[Spring Boot]
+  Web[React] --> API
+  API --> DB[(PostgreSQL)]
+  Robot --> Excel[Excel-rapport]
+```
+
+[Main.xaml](automation/uipath/Maintenix.Intake/Main.xaml) läser konfigurationen, autentiserar roboten och hämtar aktiva fastigheter. Varje ärende behandlas separat. Rollen AUTOMATION kan läsa aktiva fastigheter och hantera sina egna arbetsorder. Robotens enda väg till verksamhetsdata är REST-API:t.
+
+1. Referens, fastighetsnyckel, kategori, titel och beskrivning krävs. Titeln får vara högst 200 tecken. Fastigheten måste vara aktiv och kategorin måste ha en konfigurerad prioritet och tekniker.
+2. En ny referens ger HTTP 201. Samma skaparkonto, referens och skapandeuppgifter ger HTTP 200 med befintlig order. Ändrade uppgifter för samma referens ger HTTP 409.
+3. Roboten tilldelar endast en order med status NEW som saknar tekniker. Ett misslyckat tilldelningsanrop upprepas inte automatiskt.
+4. Varje inkommande rad får ett resultat. En tidsstämplad arbetsbok i Output innehåller Summary, Results och Exceptions.
+
+### Verifierade demokörningar
+
+Den första körningen skapade och tilldelade tio unika arbetsorder. Vid omkörning med [samma 14 anmälningar](automation/uipath/data/reports.example.json) verifierades följande utfall i Studio.
+
+| Utfall | Antal |
+|---|---:|
+| Befintliga arbetsorder, HTTP 200 | 11 |
+| Ogiltiga anmälningar | 2 |
+| Referenskonflikter, HTTP 409 | 1 |
+| Nya arbetsorder | 0 |
+| Tekniska fel | 0 |
+
+Alla elva befintliga träffar hoppade över tilldelningen. Ingen tekniker tilldelades på nytt.
+
+Se [körguiden](automation/uipath/README.md), [arbetsflöden och säkerhetsavvikelser](docs/maintenix-intake-workflows.md) samt [API-testerna](docs/automation-mvp.md). Workflow Analyzer har ett kvarstående fel (ST-SEC-009) och en varning (ST-USG-034).
 
 ## CI
 

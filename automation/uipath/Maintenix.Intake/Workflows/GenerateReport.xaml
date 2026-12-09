@@ -1,0 +1,152 @@
+<Activity xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uwah="clr-namespace:UiPath.Web.Activities.Http;assembly=UiPath.Web.Activities" xmlns:uwahm="clr-namespace:UiPath.Web.Activities.Http.Models;assembly=UiPath.Web.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" mc:Ignorable="sap sap2010" x:Class="GenerateReport" VisualBasic.Settings="{x:Null}">
+  <x:Members>
+    <x:Property Name="in_dt_results" Type="InArgument(sd:DataTable)"/>
+  </x:Members>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>Newtonsoft.Json.Linq</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>System.Dynamic</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Collections.Specialized</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.Web.Activities.JSON.Models</x:String>
+      <x:String>UiPath.Web.Activities</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>System.Net</x:String>
+      <x:String>UiPath.Web.Activities.Http.Models</x:String>
+      <x:String>UiPath.Web.Activities.Http</x:String>
+      <x:String>UiPath.Sdk.Activities</x:String>
+      <x:String>UiPath.Sdk.Activities.DependencyInjection.Contracts</x:String>
+      <x:String>UiPath.Sdk.Activities.DependencyInjection</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.MetadataLoadContext</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Collections.Specialized</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>UiPath.NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.Linq.Parallel</AssemblyReference>
+      <AssemblyReference>System.Linq.Queryable</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>System.Net.WebClient</AssemblyReference>
+      <AssemblyReference>System.Net.Primitives</AssemblyReference>
+      <AssemblyReference>System.Net.HttpListener</AssemblyReference>
+      <AssemblyReference>System.Net.WebProxy</AssemblyReference>
+      <AssemblyReference>System.Net.NameResolution</AssemblyReference>
+      <AssemblyReference>System.Net.WebHeaderCollection</AssemblyReference>
+      <AssemblyReference>System.Net.Requests</AssemblyReference>
+      <AssemblyReference>System.Net.ServicePoint</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Build the intake workbook">
+    <Sequence.Variables>
+      <Variable Name="dt_summary" x:TypeArguments="sd:DataTable"/>
+      <Variable Name="dt_exceptions" x:TypeArguments="sd:DataTable"/>
+      <Variable Name="reportPath" x:TypeArguments="x:String"/>
+    </Sequence.Variables>
+    <ui:InvokeCode DisplayName="Prepare workbook and count outcomes" Code="System.IO.Directory.CreateDirectory(&quot;Output&quot;)&#10;destination = System.IO.Path.GetFullPath(System.IO.Path.Combine(&quot;Output&quot;,&quot;Intake_&quot; &amp; DateTime.UtcNow.ToString(&quot;yyyyMMdd_HHmmss_fffffff&quot;) &amp; &quot;.xlsx&quot;))&#10;System.IO.File.Copy(&quot;IntakeTemplate.xlsx&quot;,destination,False)&#10;metrics = New System.Data.DataTable()&#10;metrics.Columns.Add(&quot;Metric&quot;,GetType(String))&#10;metrics.Columns.Add(&quot;Count&quot;,GetType(Integer))&#10;issues = source.Clone()&#10;Dim tech As String = &quot;CreationResult = 'TechnicalError' OR AssignmentResult = 'TechnicalError'&quot;&#10;For Each item As System.Data.DataRow In source.Select(&quot;CreationResult IN ('Invalid','Conflict') OR &quot; &amp; tech)&#10;    issues.ImportRow(item)&#10;Next&#10;metrics.Rows.Add(&quot;Processed&quot;,source.Rows.Count)&#10;metrics.Rows.Add(&quot;Created&quot;,source.Select(&quot;CreationResult = 'Created'&quot;).Length)&#10;metrics.Rows.Add(&quot;Idempotent matches&quot;,source.Select(&quot;CreationResult = 'Replay'&quot;).Length)&#10;metrics.Rows.Add(&quot;Assigned&quot;,source.Select(&quot;AssignmentResult = 'Assigned'&quot;).Length)&#10;metrics.Rows.Add(&quot;Skipped&quot;,source.Select(&quot;AssignmentResult = 'Skipped'&quot;).Length)&#10;metrics.Rows.Add(&quot;Validation exceptions&quot;,source.Select(&quot;CreationResult = 'Invalid'&quot;).Length)&#10;metrics.Rows.Add(&quot;Reference conflicts&quot;,source.Select(&quot;CreationResult = 'Conflict'&quot;).Length)&#10;metrics.Rows.Add(&quot;Technical errors&quot;,source.Select(tech).Length)" Language="VBNet">
+      <ui:InvokeCode.Arguments>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="source">[in_dt_results]</InArgument>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="metrics">[dt_summary]</OutArgument>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="issues">[dt_exceptions]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="destination">[reportPath]</OutArgument>
+      </ui:InvokeCode.Arguments>
+    </ui:InvokeCode>
+    <If DisplayName="Check for Summary rows" Condition="[dt_summary.Rows.Count &gt; 0]">
+      <If.Then>
+        <ui:WriteRange DisplayName="Write Summary" WorkbookPath="[reportPath]" SheetName="Summary" StartingCell="A4" DataTable="[dt_summary]" AddHeaders="False"/>
+      </If.Then>
+    </If>
+    <If DisplayName="Check for Results rows" Condition="[in_dt_results.Rows.Count &gt; 0]">
+      <If.Then>
+        <ui:WriteRange DisplayName="Write Results" WorkbookPath="[reportPath]" SheetName="Results" StartingCell="A4" DataTable="[in_dt_results]" AddHeaders="False"/>
+      </If.Then>
+    </If>
+    <If DisplayName="Check for Exceptions rows" Condition="[dt_exceptions.Rows.Count &gt; 0]">
+      <If.Then>
+        <ui:WriteRange DisplayName="Write Exceptions" WorkbookPath="[reportPath]" SheetName="Exceptions" StartingCell="A4" DataTable="[dt_exceptions]" AddHeaders="False"/>
+      </If.Then>
+    </If>
+    <ui:LogMessage DisplayName="Log completed report" Level="Info" Message="[&quot;Intake report saved: &quot; &amp; reportPath]"/>
+  </Sequence>
+</Activity>

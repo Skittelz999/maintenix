@@ -47,12 +47,16 @@ public class PropertyService {
     }
 
     @Transactional(readOnly = true)
-    @PreAuthorize("hasAnyRole('ADMIN', 'TENANT')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'TENANT', 'AUTOMATION')")
     public List<PropertyResponse> getProperties(String currentUserEmail) {
         User currentUser = userRepository.findByEmail(currentUserEmail)
                 .orElseThrow(() -> new AccessDeniedException("Authenticated user not found"));
         if (!currentUser.isActive()) {
             throw new AccessDeniedException("User account is inactive");
+        }
+
+        if (currentUser.getRole() == UserRole.AUTOMATION) {
+            return propertyRepository.findAllByActiveTrue().stream().map(this::mapProperty).toList();
         }
 
         List<Property> properties = currentUser.getRole() == UserRole.ADMIN
@@ -66,7 +70,8 @@ public class PropertyService {
     }
 
     @Transactional(readOnly = true)
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'AUTOMATION')")
+    @org.springframework.security.access.prepost.PostAuthorize("hasRole('ADMIN') or returnObject.active()")
     public PropertyResponse getProperty(UUID propertyId) {
         return mapProperty(findProperty(propertyId));
     }

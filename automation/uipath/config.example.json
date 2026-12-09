@@ -1,0 +1,26 @@
+{
+  "baseUrl": "http://localhost:8080/api",
+  "automationEmail": "robot@example.invalid",
+  "properties": {
+    "SCH": "<skolans UUID>",
+    "LIB": "<bibliotekets UUID>"
+  },
+  "routes": {
+    "VVS": {
+      "priority": "URGENT",
+      "technicianId": "<aktiv teknikers UUID>"
+    },
+    "EL": {
+      "priority": "HIGH",
+      "technicianId": "<aktiv teknikers UUID>"
+    },
+    "VARME": {
+      "priority": "MEDIUM",
+      "technicianId": "<aktiv teknikers UUID>"
+    },
+    "SERVICE": {
+      "priority": "LOW",
+      "technicianId": "<aktiv teknikers UUID>"
+    }
+  }
+}

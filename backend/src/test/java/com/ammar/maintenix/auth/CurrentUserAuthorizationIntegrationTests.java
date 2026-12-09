@@ -101,6 +101,7 @@ class CurrentUserAuthorizationIntegrationTests {
     @EnumSource(UserRole.class)
     void inactiveUserCannotReuseToken(UserRole role) throws Exception {
         User user = switch (role) {
+            case AUTOMATION -> createUser("robot@example.invalid", role);
             case ADMIN -> admin;
             case TENANT -> tenant;
             case TECHNICIAN -> technician;
@@ -115,7 +116,7 @@ class CurrentUserAuthorizationIntegrationTests {
                     .andExpect(jsonPath("$.message").value(
                             "Authentication is required or the access token is invalid"));
         }
-        assertThat(users.count()).isEqualTo(3);
+        assertThat(users.count()).isEqualTo(role == UserRole.AUTOMATION ? 4 : 3);
         assertThat(orders.count()).isEqualTo(1);
     }
 

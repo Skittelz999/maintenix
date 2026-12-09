@@ -45,3 +45,12 @@ crash.*.log
 .terraformrc
 terraform.rc
 # Keep .terraform.lock.hcl and *.tfvars.example in version control.
+
+# UiPath local inputs, Studio state and generated reports
+/automation/uipath/*.local.*
+/automation/uipath/Maintenix.Intake/.*/
+/automation/uipath/Maintenix.Intake/Output/
+/automation/uipath/**/*.xlsx
+!/automation/uipath/Maintenix.Intake/IntakeTemplate.xlsx
+/automation/uipath/**/*.nupkg
+/automation/uipath/**/*.log

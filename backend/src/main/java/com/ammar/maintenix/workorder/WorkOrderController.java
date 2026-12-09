@@ -23,6 +23,8 @@ import java.util.UUID;
 @RequestMapping("/api/work-orders")
 public class WorkOrderController {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(WorkOrderController.class);
+
     private final WorkOrderService workOrderService;
 
     public WorkOrderController(WorkOrderService workOrderService) {
@@ -34,9 +36,13 @@ public class WorkOrderController {
             @Valid @RequestBody CreateWorkOrderRequest request,
             Authentication authentication
     ) {
-        WorkOrderResponse response = workOrderService.createWorkOrder(
+        var result = workOrderService.createWorkOrder(
                 request, authentication.getName());
-        return ResponseEntity.status(HttpStatus.CREATED).body(response);
+        if (result.created() && result.order().getExternalReference() != null) {
+            log.info("event=order_created orderId={}", result.order().getId());
+        }
+        return ResponseEntity.status(result.created() ? HttpStatus.CREATED : HttpStatus.OK)
+                .body(result.order());
     }
 
     @GetMapping
@@ -69,8 +75,10 @@ public class WorkOrderController {
     @PatchMapping("/{id}/assign")
     public ResponseEntity<WorkOrderResponse> assignTechnician(
             @PathVariable UUID id,
-            @Valid @RequestBody AssignTechnicianRequest request
+            @Valid @RequestBody AssignTechnicianRequest request, Authentication authentication
     ) {
-        return ResponseEntity.ok(workOrderService.assignTechnician(id, request));
+        var order = workOrderService.assignTechnician(id, request, authentication.getName());
+        log.info("event=order_assigned orderId={}", id);
+        return ResponseEntity.ok(order);
     }
 }

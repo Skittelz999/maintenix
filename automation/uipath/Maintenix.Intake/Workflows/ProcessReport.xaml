@@ -1,0 +1,363 @@
+<Activity xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uwah="clr-namespace:UiPath.Web.Activities.Http;assembly=UiPath.Web.Activities" xmlns:uwahm="clr-namespace:UiPath.Web.Activities.Http.Models;assembly=UiPath.Web.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" mc:Ignorable="sap sap2010" x:Class="ProcessReport" VisualBasic.Settings="{x:Null}">
+  <x:Members>
+    <x:Property Name="in_report" Type="InArgument(njl:JToken)"/>
+    <x:Property Name="in_configJson" Type="InArgument(njl:JObject)"/>
+    <x:Property Name="in_baseUrl" Type="InArgument(x:String)"/>
+    <x:Property Name="in_accessToken" Type="InArgument(x:String)"/>
+    <x:Property Name="in_propertiesJson" Type="InArgument(njl:JArray)"/>
+    <x:Property Name="in_result" Type="InArgument(sd:DataRow)"/>
+  </x:Members>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>Newtonsoft.Json.Linq</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>System.Dynamic</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Collections.Specialized</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.Web.Activities.JSON.Models</x:String>
+      <x:String>UiPath.Web.Activities</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>System.Net</x:String>
+      <x:String>UiPath.Web.Activities.Http.Models</x:String>
+      <x:String>UiPath.Web.Activities.Http</x:String>
+      <x:String>UiPath.Sdk.Activities</x:String>
+      <x:String>UiPath.Sdk.Activities.DependencyInjection.Contracts</x:String>
+      <x:String>UiPath.Sdk.Activities.DependencyInjection</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.MetadataLoadContext</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Collections.Specialized</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>UiPath.NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.Linq.Parallel</AssemblyReference>
+      <AssemblyReference>System.Linq.Queryable</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>System.Net.WebClient</AssemblyReference>
+      <AssemblyReference>System.Net.Primitives</AssemblyReference>
+      <AssemblyReference>System.Net.HttpListener</AssemblyReference>
+      <AssemblyReference>System.Net.WebProxy</AssemblyReference>
+      <AssemblyReference>System.Net.NameResolution</AssemblyReference>
+      <AssemblyReference>System.Net.WebHeaderCollection</AssemblyReference>
+      <AssemblyReference>System.Net.Requests</AssemblyReference>
+      <AssemblyReference>System.Net.ServicePoint</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="ProcessReport - Maintenix Intake">
+    <Sequence.Variables>
+      <Variable Name="externalReference" x:TypeArguments="x:String"/>
+      <Variable Name="propertyKey" x:TypeArguments="x:String"/>
+      <Variable Name="category" x:TypeArguments="x:String"/>
+      <Variable Name="reportTitle" x:TypeArguments="x:String"/>
+      <Variable Name="reportDescription" x:TypeArguments="x:String"/>
+      <Variable Name="isValid" x:TypeArguments="x:Boolean"/>
+      <Variable Name="propertyId" x:TypeArguments="x:String"/>
+      <Variable Name="priority" x:TypeArguments="x:String"/>
+      <Variable Name="technicianId" x:TypeArguments="x:String"/>
+    </Sequence.Variables>
+    <ui:MultipleAssign DisplayName="Extract Incident Report Fields">
+      <ui:MultipleAssign.AssignOperations>
+        <scg:List x:TypeArguments="ui:AssignOperation" Capacity="8">
+          <ui:AssignOperation>
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">[externalReference]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">[If(in_report("externalReference") Is Nothing, String.Empty, in_report("externalReference").ToString()).Trim()]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation>
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">[propertyKey]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">[If(in_report("propertyKey") Is Nothing, String.Empty, in_report("propertyKey").ToString()).Trim()]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation>
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">[category]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">[If(in_report("category") Is Nothing, String.Empty, in_report("category").ToString()).Trim().ToUpperInvariant()]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation>
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">[reportTitle]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">[If(in_report("title") Is Nothing, String.Empty, in_report("title").ToString()).Trim()]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation>
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">[reportDescription]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">[If(in_report("description") Is Nothing, String.Empty, in_report("description").ToString()).Trim()]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+        </scg:List>
+      </ui:MultipleAssign.AssignOperations>
+    </ui:MultipleAssign>
+    <Assign DisplayName="Record external reference">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Object">[in_result("ExternalReference")]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Object">[externalReference]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Record property key">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Object">[in_result("PropertyKey")]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Object">[propertyKey]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Record category">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Object">[in_result("Category")]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Object">[category]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Record title">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Object">[in_result("Title")]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Object">[reportTitle]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Validate Required Report Fields">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">[isValid]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean" xml:space="preserve">[Not String.IsNullOrWhiteSpace(externalReference) AndAlso
+Not String.IsNullOrWhiteSpace(propertyKey) AndAlso
+Not String.IsNullOrWhiteSpace(category) AndAlso
+Not String.IsNullOrWhiteSpace(reportTitle) AndAlso
+Not String.IsNullOrWhiteSpace(reportDescription) AndAlso
+reportTitle.Length &lt;= 200]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <If Condition="[isValid]" DisplayName="Check Required Fields">
+      <If.Then>
+        <Sequence DisplayName="Check Required Fields - Then">
+          <If Condition="[in_configJson(&quot;properties&quot;)(propertyKey) IsNot Nothing AndAlso&#13;&#10;in_configJson(&quot;routes&quot;)(category) IsNot Nothing]" DisplayName="If - Check Property and Category">
+            <If.Then>
+              <Sequence DisplayName="If - Check Property and Category - Then">
+                <ui:MultipleAssign DisplayName="Resolve Property Priority and Technician">
+                  <ui:MultipleAssign.AssignOperations>
+                    <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
+                      <ui:AssignOperation>
+                        <ui:AssignOperation.To>
+                          <OutArgument x:TypeArguments="x:String">[propertyId]</OutArgument>
+                        </ui:AssignOperation.To>
+                        <ui:AssignOperation.Value>
+                          <InArgument x:TypeArguments="x:String">[in_configJson("properties")(propertyKey).ToString()]</InArgument>
+                        </ui:AssignOperation.Value>
+                      </ui:AssignOperation>
+                      <ui:AssignOperation>
+                        <ui:AssignOperation.To>
+                          <OutArgument x:TypeArguments="x:String">[priority]</OutArgument>
+                        </ui:AssignOperation.To>
+                        <ui:AssignOperation.Value>
+                          <InArgument x:TypeArguments="x:String">[in_configJson("routes")(category)("priority").ToString()]</InArgument>
+                        </ui:AssignOperation.Value>
+                      </ui:AssignOperation>
+                      <ui:AssignOperation>
+                        <ui:AssignOperation.To>
+                          <OutArgument x:TypeArguments="x:String">[technicianId]</OutArgument>
+                        </ui:AssignOperation.To>
+                        <ui:AssignOperation.Value>
+                          <InArgument x:TypeArguments="x:String">[in_configJson("routes")(category)("technicianId").ToString()]</InArgument>
+                        </ui:AssignOperation.Value>
+                      </ui:AssignOperation>
+                    </scg:List>
+                  </ui:MultipleAssign.AssignOperations>
+                </ui:MultipleAssign>
+                <Assign DisplayName="Record priority">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Object">[in_result("Priority")]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Object">[priority]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <If Condition="[in_propertiesJson.Any(Function(p) p(&quot;id&quot;) IsNot Nothing AndAlso p(&quot;id&quot;).ToString().Equals(propertyId, System.StringComparison.OrdinalIgnoreCase))]" DisplayName="Check Property Is Active">
+                  <If.Then>
+                    <Sequence DisplayName="Check Property Is Active - Then">
+                      <ui:LogMessage DisplayName="Log Report Ready for Processing" Level="Info" Message="[&quot;Ready for processing: &quot; &amp; externalReference &amp; &quot; | Category: &quot; &amp; category &amp; &quot; | Priority: &quot; &amp; priority]"/>
+                      <ui:InvokeWorkflowFile DisplayName="Invoke CreateWorkOrder" WorkflowFileName="Workflows\CreateWorkOrder.xaml" UnSafe="False">
+                        <ui:InvokeWorkflowFile.Arguments>
+                          <InArgument x:TypeArguments="x:String" x:Key="in_baseUrl">[in_baseUrl]</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="in_accessToken">[in_accessToken]</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="in_externalReference">[externalReference]</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="in_propertyId">[propertyId]</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="in_reportTitle">[reportTitle]</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="in_reportDescription">[reportDescription]</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="in_priority">[priority]</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="in_technicianId">[technicianId]</InArgument>
+                          <InArgument x:TypeArguments="sd:DataRow" x:Key="in_result">[in_result]</InArgument>
+                        </ui:InvokeWorkflowFile.Arguments>
+                      </ui:InvokeWorkflowFile>
+                    </Sequence>
+                  </If.Then>
+                  <If.Else>
+                    <Sequence DisplayName="Check Property Is Active - Else">
+                      <Assign DisplayName="Record creation result for inactive property">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="x:Object">[in_result("CreationResult")]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="x:Object">["Invalid"]</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                      <Assign DisplayName="Record message for inactive property">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="x:Object">[in_result("Message")]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="x:Object">["Inactive or missing property"]</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                      <ui:LogMessage DisplayName="Log Inactive or Missing Property" Level="Warn" Message="[&quot;Invalid report: &quot; &amp; externalReference &amp; &quot; | Property not active or not found&quot;]"/>
+                    </Sequence>
+                  </If.Else>
+                </If>
+              </Sequence>
+            </If.Then>
+            <If.Else>
+              <Sequence DisplayName="If - Check Property and Category - Else">
+                <Assign DisplayName="Record creation result for unknown mapping">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Object">[in_result("CreationResult")]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Object">["Invalid"]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign DisplayName="Record message for unknown mapping">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Object">[in_result("Message")]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Object">["Unknown property or category"]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <ui:LogMessage DisplayName="Log Unknown Property or Category" Level="Warn" Message="[&quot;Invalid report: &quot; &amp; externalReference &amp; &quot; | Unknown property or category&quot;]"/>
+              </Sequence>
+            </If.Else>
+          </If>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Check Required Fields - Else">
+          <Assign DisplayName="Record creation result for invalid required fields">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Object">[in_result("CreationResult")]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Object">["Invalid"]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Record message for invalid required fields">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Object">[in_result("Message")]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Object">["Missing or invalid required fields"]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:LogMessage DisplayName="Log Invalid Required Fields" Level="Warn" Message="[&quot;Invalid report: &quot; &amp; externalReference &amp;&#13;&#10;&quot; | Missing or invalid required fields&quot;]"/>
+        </Sequence>
+      </If.Else>
+    </If>
+  </Sequence>
+</Activity>

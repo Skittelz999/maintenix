@@ -21,6 +21,17 @@ public class CreateWorkOrderRequest {
 
     private WorkOrderPriority priority;
 
+    @Size(max = 128)
+    private String externalReference;
+
+    public String getExternalReference() {
+        return externalReference;
+    }
+
+    public void setExternalReference(String value) {
+        externalReference = value == null ? null : value.strip();
+    }
+
     public CreateWorkOrderRequest() {
     }
 

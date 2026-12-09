@@ -28,5 +28,10 @@ public interface WorkOrderRepository extends JpaRepository<WorkOrder, UUID> {
     List<WorkOrder> findAllVisibleToTenant(@Param("userId") UUID userId);
 
     @EntityGraph(attributePaths = {"property", "createdBy", "assignedTo"})
+    List<WorkOrder> findByCreatedById(UUID creatorId);
+
+    java.util.Optional<WorkOrder> findByCreatedByIdAndExternalReference(UUID creatorId, String reference);
+
+    @EntityGraph(attributePaths = {"property", "createdBy", "assignedTo"})
     List<WorkOrder> findByAssignedToId(UUID technicianId);
 }

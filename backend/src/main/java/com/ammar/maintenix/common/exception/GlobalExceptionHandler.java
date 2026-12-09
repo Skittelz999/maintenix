@@ -1,5 +1,6 @@
 package com.ammar.maintenix.common.exception;
 
+import com.ammar.maintenix.workorder.WorkOrderConflictException;
 import com.ammar.maintenix.property.DuplicatePropertyMembershipException;
 import com.ammar.maintenix.workorder.InvalidWorkOrderStatusTransitionException;
 import com.ammar.maintenix.user.DuplicateEmailException;
@@ -17,6 +18,12 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+
+    @ExceptionHandler(WorkOrderConflictException.class)
+    public ResponseEntity<ApiErrorResponse> handleOrderConflict(
+            WorkOrderConflictException exception, HttpServletRequest request) {
+        return error(HttpStatus.CONFLICT, exception.getMessage(), request);
+    }
 
     @ExceptionHandler(OptimisticLockingFailureException.class)
     public ResponseEntity<ApiErrorResponse> handleConcurrentUpdate(

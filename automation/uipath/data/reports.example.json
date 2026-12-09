@@ -1,0 +1,100 @@
+[
+  {
+    "externalReference": "DEMO-001",
+    "propertyKey": "SCH",
+    "category": "VVS",
+    "title": "Läckande rör",
+    "description": "Vatten droppar i matsalen"
+  },
+  {
+    "externalReference": "DEMO-002",
+    "propertyKey": "LIB",
+    "category": "EL",
+    "title": "Trasig belysning",
+    "description": "Lampan i läsrummet blinkar"
+  },
+  {
+    "externalReference": "DEMO-003",
+    "propertyKey": "SCH",
+    "category": "VARME",
+    "title": "Kall sal",
+    "description": "Elementet i sal B är kallt"
+  },
+  {
+    "externalReference": "DEMO-004",
+    "propertyKey": "LIB",
+    "category": "SERVICE",
+    "title": "Sliten skylt",
+    "description": "Byt skylt vid entrén"
+  },
+  {
+    "externalReference": "DEMO-005",
+    "propertyKey": "SCH",
+    "category": "VVS",
+    "title": "Stopp i avlopp",
+    "description": "Vattnet rinner undan långsamt"
+  },
+  {
+    "externalReference": "DEMO-006",
+    "propertyKey": "LIB",
+    "category": "EL",
+    "title": "Mörk korridor",
+    "description": "Två taklampor är släckta"
+  },
+  {
+    "externalReference": "DEMO-007",
+    "propertyKey": "SCH",
+    "category": "VARME",
+    "title": "Kallt grupprum",
+    "description": "Kontrollera värmen på plan två"
+  },
+  {
+    "externalReference": "DEMO-008",
+    "propertyKey": "LIB",
+    "category": "SERVICE",
+    "title": "Lös list",
+    "description": "Golvlister sitter löst i foajén"
+  },
+  {
+    "externalReference": "DEMO-009",
+    "propertyKey": "SCH",
+    "category": "VVS",
+    "title": "Droppande kran",
+    "description": "Kranen i personalrummet läcker"
+  },
+  {
+    "externalReference": "DEMO-010",
+    "propertyKey": "LIB",
+    "category": "EL",
+    "title": "Trasigt uttag",
+    "description": "Uttaget i receptionen sitter löst"
+  },
+  {
+    "externalReference": "DEMO-011",
+    "propertyKey": "SCH",
+    "category": "VARME",
+    "title": "",
+    "description": "Tom rubrik"
+  },
+  {
+    "externalReference": "DEMO-012",
+    "propertyKey": "UNKNOWN",
+    "category": "SERVICE",
+    "title": "Fel adress",
+    "description": "Okänd byggnad"
+  },
+  {
+    "externalReference": "DEMO-001",
+    "propertyKey": "SCH",
+    "category": "VVS",
+    "title": "Läckande rör",
+    "description": "Vatten droppar i matsalen"
+  },
+  {
+    "externalReference": "DEMO-002",
+    "propertyKey": "LIB",
+    "category": "EL",
+    "title": "Trasig belysning",
+    "description": "Ändrad beskrivning"
+  }
+]

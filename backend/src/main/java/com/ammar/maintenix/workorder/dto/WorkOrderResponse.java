@@ -9,6 +9,11 @@ import java.util.UUID;
 public class WorkOrderResponse {
 
     private UUID id;
+    private String externalReference;
+
+    public String getExternalReference() {
+        return externalReference;
+    }
     private UUID propertyId;
     private String propertyName;
     private UUID createdByUserId;
@@ -36,8 +41,10 @@ public class WorkOrderResponse {
             WorkOrderStatus status,
             WorkOrderPriority priority,
             Instant createdAt,
+            String externalReference,
             Instant updatedAt
     ) {
+        this.externalReference = externalReference;
         this.id = id;
         this.propertyId = propertyId;
         this.propertyName = propertyName;

@@ -65,6 +65,25 @@ public class WorkOrder {
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 
+    @Column(name = "external_reference", length = 128, updatable = false)
+    private String externalReference;
+
+    @Column(name = "creation_fingerprint", length = 64, updatable = false)
+    private String creationFingerprint;
+
+    void recordCreation(String reference, String fingerprint) {
+        externalReference = reference;
+        creationFingerprint = fingerprint;
+    }
+
+    public String getExternalReference() {
+        return externalReference;
+    }
+
+    boolean matchesCreation(String fingerprint) {
+        return fingerprint.equals(creationFingerprint);
+    }
+
     protected WorkOrder() {
     }
 

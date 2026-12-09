@@ -193,7 +193,7 @@ class ActuatorIntegrationTests {
     }
 
     @ParameterizedTest
-    @EnumSource(value = UserRole.class, names = {"TENANT", "TECHNICIAN"})
+    @EnumSource(value = UserRole.class, names = {"TENANT", "TECHNICIAN", "AUTOMATION"})
     void infoRejectsNonAdminJwt(UserRole role) throws Exception {
         mockMvc.perform(get("/actuator/info")
                         .header("Authorization", bearerToken(role)))
