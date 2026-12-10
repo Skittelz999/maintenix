@@ -37,11 +37,26 @@ jobs:
             backend/pom.xml
             backend/.mvn/wrapper/maven-wrapper.properties
 
-      - name: Make Maven Wrapper executable
-        run: chmod +x ./mvnw
+      - name: Prepare Maven with bounded download retries
+        shell: bash
+        env:
+          MVNW_VERBOSE: 'true'
+        run: |
+          chmod +x ./mvnw
+          for attempt in 1 2 3; do
+            if ./mvnw --version; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "::error::Maven bootstrap failed after three attempts"
+              exit 1
+            fi
+            echo "::warning::Maven bootstrap attempt $attempt failed"
+            sleep "$((attempt * 5))"
+          done
 
       - name: Run backend tests including Testcontainers
-        run: ./mvnw test
+        run: ./mvnw --batch-mode --no-transfer-progress --errors test
 
   frontend-build:
     name: Frontend Build
