@@ -92,7 +92,9 @@ Kör hela testsviten från `backend` med `./mvnw test` (Windows: `.\mvnw.cmd tes
 docker build -t maintenix-backend:local ./backend
 ```
 
-Imagen byggs med Java 21 och Maven Wrapper och kör endast JAR-filen med Java 21 JRE som en användare utan root-behörighet. Testkörningen hoppas över under själva imagebygget eftersom Testcontainers behöver en separat Docker-miljö; kör alltid testkommandot ovan före bygget.
+Docker-bygget kräver BuildKit. Byggsteget använder den officiella Maven-imagen med Maven 3.9.16 och Java 21, låst till en digest. Vid versionsbyte, uppdatera även Maven Wrapper och kontrollera den nya imagens digest. BuildKit återanvänder Maven-beroenden på samma byggare. Separata GitHub-hostade runners delar inte denna cache.
+
+I CI får Maven Wrapper upp till tre försök att starta Maven med synlig nedladdningsdiagnostik. Testsviten körs en gång utanför Docker-bygget eftersom Testcontainers behöver Docker. Slutimagen kör endast JAR-filen med Java 21 JRE som en användare utan root-behörighet.
 
 Containern använder `SPRING_PROFILES_ACTIVE=prod` som standard. Sätt `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` och `JWT_SECRET` i körmiljön enligt produktionsavsnittet ovan. Databasens värdnamn måste kunna nås från containern; `localhost` avser containern själv. Om variablerna redan finns i terminalmiljön kan imagen startas så här:
 
